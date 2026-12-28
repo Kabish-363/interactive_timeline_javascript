@@ -1,0 +1,237 @@
+/* ==========================================================================
+   CHRONICA — Responsive Media Queries Only
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-spotlight {
+    max-width: 600px;
+  }
+
+  .scrubber-meta {
+    display: none;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Collapse alternating dual-column spine into crisp single left rail */
+  .timeline-spine::before {
+    left: 20px;
+    transform: none;
+  }
+
+  .timeline-item {
+    grid-template-columns: 40px 1fr;
+    margin-bottom: 20px;
+  }
+
+  .timeline-item.side-left .event-card,
+  .timeline-item.side-right .event-card {
+    grid-column: 2;
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .timeline-node {
+    grid-column: 1;
+    padding-top: 22px;
+  }
+
+  .timeline-item::after {
+    left: 27px;
+    right: auto;
+    margin: 0;
+    width: 14px;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 62px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .main-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    top: auto;
+    z-index: 190;
+    justify-content: space-around;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--border-strong);
+  }
+
+  .nav-link {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 0.78rem;
+  }
+
+  .hero {
+    padding: 36px 0 28px;
+  }
+
+  .hero-compass {
+    width: 210px;
+    height: 210px;
+    right: -60px;
+    top: -40px;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .scrubber-section {
+    top: var(--header-height);
+  }
+
+  .scrubber-meta {
+    display: none;
+  }
+
+  .controls-row-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .view-switcher {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .view-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .era-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .era-banner-watermark {
+    font-size: 2.6rem;
+    right: 14px;
+    top: 20px;
+    transform: none;
+  }
+
+  .rail-card {
+    flex: 0 0 282px;
+  }
+
+  #worldMap {
+    height: 440px;
+  }
+
+  .drawer-facts,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .drawer-body {
+    padding: 22px 20px 32px;
+  }
+
+  .tour-bar {
+    bottom: 72px;
+  }
+
+  .back-to-top {
+    bottom: 76px;
+    right: 16px;
+  }
+
+  .toast-container {
+    bottom: 76px;
+    right: 16px;
+    left: 16px;
+  }
+
+  .site-footer {
+    padding-bottom: 92px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions .btn-label {
+    display: none;
+  }
+
+  .year-range-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dual-slider {
+    flex: 1;
+  }
+
+  .event-card {
+    padding: 16px 16px;
+  }
+
+  .card-title {
+    font-size: 1.15rem;
+  }
+
+  .drawer-date {
+    font-size: 2.3rem;
+  }
+
+  .drawer-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .timeline-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

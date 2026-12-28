@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronica — Interactive Atlas of World History (1500–2026)</title>
+  <meta name="description" content="Explore five centuries of world history from 1500 to 2026 through an interactive museum-grade timeline, horizontal gallery rail, and world map." />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Library Exception #1: Leaflet (Interactive Historical World Map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Hand-written Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body data-page="timeline">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Masthead Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Chronica Home">
+        <span class="brand-mark">
+          <img src="./assets/icons/favicon.svg" alt="" width="24" height="24" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Chronica</span>
+          <span class="brand-sub">Atlas · 1500–2026</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link active" href="./index.html">Timeline</a>
+        <a class="nav-link" href="./pages/analytics.html">Insights</a>
+        <a class="nav-link" href="./pages/about.html">About &amp; Import</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="soundToggleBtn" type="button" aria-pressed="false" title="Enable subtle UI sounds">
+          <span class="sound-icon" aria-hidden="true">🔇</span>
+        </button>
+        <button class="icon-btn" id="openBookmarksBtn" type="button" title="View saved bookmarks">
+          <span aria-hidden="true">🔖</span>
+          <span class="btn-label">Saved</span>
+          <span class="badge-count" id="bookmarkCountBadge" style="display:none;">0</span>
+        </button>
+        <button class="icon-btn" id="openAddEventBtn" type="button" title="Add a custom historical event">
+          <span aria-hidden="true">＋</span>
+          <span class="btn-label">Add Event</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Showcase -->
+    <section class="hero" aria-label="Introduction">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <img class="hero-compass" src="./assets/images/compass-rose.svg" alt="" aria-hidden="true" />
+
+      <div class="container">
+        <div class="hero-inner">
+          <div>
+            <span class="eyebrow">Curated Historical Archive · 1500–2026</span>
+            <h1 class="hero-title">Five centuries of <em>world history</em>, unfolded.</h1>
+            <p class="hero-lead">
+              Journey from the Age of Discovery and the rise of global empires to revolutions, spaceflight, and the defining events of the 21st century — interactive across timeline, gallery rail, and world map.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="startJourneyBtn" type="button">Explore Timeline ↓</button>
+              <button class="btn btn-secondary" id="startTourBtn" type="button">▶ Guided Tour</button>
+              <button class="btn btn-ghost" id="surpriseMeBtn" type="button">✦ Surprise Me</button>
+            </div>
+          </div>
+
+          <aside class="hero-spotlight" id="heroSpotlight" aria-label="Featured historical event">
+            <!-- Populated by js/ui.js -->
+          </aside>
+        </div>
+
+        <div class="hero-stats" aria-label="Archive summary statistics">
+          <div class="stat-item">
+            <span class="stat-value" id="statTotalEvents">197</span>
+            <span class="stat-label">Recorded Events</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">526 yrs</span>
+            <span class="stat-label">Span · 1500 to 2026</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="statExploredCount">0/197</span>
+            <span class="stat-label">Explored Progress</span>
+            <div class="progress-inline" aria-hidden="true"><span id="exploredProgressFill"></span></div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="statBookmarkCount">0</span>
+            <span class="stat-label">Bookmarked Entries</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Era Jump & Canvas Density Scrubber -->
+    <section class="scrubber-section" aria-label="Era navigation and chronological density scrubber">
+      <div class="container">
+        <div class="scrubber-header">
+          <div class="era-jump-pills" id="eraJumpPills" role="tablist" aria-label="Filter by era"></div>
+          <span class="scrubber-meta">Click or drag chart to jump to any year</span>
+        </div>
+        <div class="scrubber-canvas-wrap">
+          <canvas id="densityCanvas" aria-label="Event density across 1500 to 2026"></canvas>
+          <div class="scrubber-tooltip" id="scrubberTooltip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filters & View Switcher -->
+    <section class="controls-section" aria-label="Search and filter controls">
+      <div class="container">
+        <div class="controls-card">
+          <div class="controls-row-top">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search empires, wars, leaders, years, or regions…"
+                autocomplete="off"
+                aria-label="Search historical events"
+              />
+              <span class="search-kbd" aria-hidden="true">/</span>
+              <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">×</button>
+            </div>
+
+            <select id="regionSelect" class="select-control" aria-label="Filter by region">
+              <option value="all">All Regions</option>
+            </select>
+
+            <select id="sortSelect" class="select-control" aria-label="Sort order">
+              <option value="asc">Oldest → Newest</option>
+              <option value="desc">Newest → Oldest</option>
+            </select>
+
+            <div class="view-switcher" role="group" aria-label="Display mode">
+              <button class="view-btn active" type="button" data-view="spine">Spine</button>
+              <button class="view-btn" type="button" data-view="rail">Rail</button>
+              <button class="view-btn" type="button" data-view="map">Map</button>
+            </div>
+          </div>
+
+          <div class="controls-row-bottom">
+            <div class="category-chips" id="categoryChips" aria-label="Filter by topic category"></div>
+
+            <div class="active-filters-bar">
+              <div class="year-range-control" aria-label="Filter by year range">
+                <span id="yearMinLabel">1500</span>
+                <div class="dual-slider">
+                  <div class="slider-track"></div>
+                  <div class="slider-fill" id="sliderFill"></div>
+                  <input type="range" id="yearMinSlider" min="1500" max="2026" value="1500" aria-label="Minimum year" />
+                  <input type="range" id="yearMaxSlider" min="1500" max="2026" value="2026" aria-label="Maximum year" />
+                </div>
+                <span id="yearMaxLabel">2026</span>
+              </div>
+
+              <button class="chip-btn" id="landmarkFilterBtn" type="button">★ Landmarks</button>
+              <button class="chip-btn" id="savedFilterBtn" type="button">Saved Only</button>
+              <button class="btn btn-ghost btn-sm" id="resetFiltersBtn" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-summary">
+          <span id="resultsCountText">Loading archive…</span>
+          <span>Tip: Press <kbd>/</kbd> to search or <kbd>R</kbd> for a random dossier</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Stage -->
+    <section class="main-stage" aria-label="Historical timeline content">
+      <div class="container">
+        <!-- View 1: Alternating Vertical Spine Timeline -->
+        <div class="view-panel active" data-panel="spine">
+          <div id="spineTimeline"></div>
+        </div>
+
+        <!-- View 2: Horizontal Gallery Rail -->
+        <div class="view-panel" data-panel="rail">
+          <div class="rail-toolbar">
+            <span class="rail-hint">Scroll horizontally (or use your mouse wheel / arrows) to walk the gallery</span>
+            <div class="rail-nav-btns">
+              <button class="btn btn-secondary btn-sm" id="railPrevBtn" type="button">← Previous</button>
+              <button class="btn btn-secondary btn-sm" id="railNextBtn" type="button">Next →</button>
+            </div>
+          </div>
+          <div class="horizontal-rail-wrap">
+            <div class="horizontal-rail-line" aria-hidden="true"></div>
+            <div class="horizontal-rail" id="horizontalRail"></div>
+            <div class="rail-progress-track" aria-hidden="true">
+              <div class="rail-progress-fill" id="railProgressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 3: Interactive Leaflet World Map -->
+        <div class="view-panel" data-panel="map">
+          <div class="map-shell">
+            <div class="map-legend">
+              <strong>Geographic Distribution of Filtered Events</strong>
+              <div class="map-legend-items">
+                <span class="legend-item"><span class="legend-dot" style="background:#B45309;"></span>1500–1799</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#0F766E;"></span>1800–1899</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#9F1239;"></span>1900–1945</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#1E40AF;"></span>1945–1999</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#6D28D9;"></span>2000–2026</span>
+              </div>
+            </div>
+            <div id="worldMap" aria-label="Interactive world map of historical events"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Chronica</strong> — Interactive Atlas of World History (1500–2026). Built with semantic HTML5, CSS3 &amp; Vanilla ES6+.
+      </div>
+      <div class="footer-links">
+        <a href="./pages/analytics.html">Insights Dashboard</a>
+        <a href="./pages/about.html">Data &amp; Import</a>
+        <a href="./data/Timeline.txt" target="_blank" rel="noopener">Raw Timeline.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Modal / Drawer Backdrop -->
+  <div class="overlay" id="modalOverlay" aria-hidden="true"></div>
+
+  <!-- Slide-Over Event Dossier Drawer -->
+  <aside class="dossier-drawer" id="dossierDrawer" aria-hidden="true" aria-label="Historical event dossier">
+    <div class="drawer-accent-bar"></div>
+    <div class="drawer-header">
+      <div class="drawer-nav-group">
+        <button class="icon-btn" id="drawerPrevBtn" type="button" title="Previous event (←)">←</button>
+        <span id="drawerIndexLabel" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);">1 / 197</span>
+        <button class="icon-btn" id="drawerNextBtn" type="button" title="Next event (→)">→</button>
+      </div>
+      <button class="icon-btn" id="closeDrawerBtn" type="button" title="Close (Esc)" aria-label="Close dossier">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer">
+      <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Use ← / → keys to navigate</span>
+      <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Esc to close</span>
+    </div>
+  </aside>
+
+  <!-- Bookmarks Modal -->
+  <section class="modal" id="bookmarksModal" role="dialog" aria-modal="true" aria-labelledby="bookmarksModalTitle">
+    <div class="modal-header">
+      <h2 class="modal-title" id="bookmarksModalTitle">Saved Bookmarks</h2>
+      <button class="icon-btn" id="closeBookmarksBtn" type="button" aria-label="Close bookmarks">✕</button>
+    </div>
+    <div class="modal-body" id="bookmarksModalBody"></div>
+  </section>
+
+  <!-- Add Custom Event Modal -->
+  <section class="modal" id="customEventModal" role="dialog" aria-modal="true" aria-labelledby="addEventModalTitle">
+    <div class="modal-header">
+      <h2 class="modal-title" id="addEventModalTitle">Add Custom Historical Event</h2>
+      <button class="icon-btn" id="closeAddEventBtn" type="button" aria-label="Close modal">✕</button>
+    </div>
+    <form id="customEventForm">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="evYear">Year (1500–2026)</label>
+            <input class="form-input" type="number" id="evYear" name="year" min="1500" max="2026" required placeholder="e.g. 1969" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="evRegion">Region</label>
+            <select class="form-select" id="evRegion" name="region">
+              <option>Europe</option>
+              <option>Asia</option>
+              <option>Americas</option>
+              <option>Middle East</option>
+              <option>Africa</option>
+              <option>Oceania</option>
+              <option>Global</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="evTitle">Headline Title</label>
+            <input class="form-input" type="text" id="evTitle" name="title" required maxlength="100" placeholder="e.g. Launch of the World Wide Web" />
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="evDesc">Description</label>
+            <textarea class="form-textarea" id="evDesc" name="description" rows="3" required placeholder="Describe the historical significance of this event…"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="evCategory">Category</label>
+            <select class="form-select" id="evCategory" name="category">
+              <option>Discovery &amp; Science</option>
+              <option>Empires &amp; Politics</option>
+              <option>Revolution &amp; Independence</option>
+              <option>Society &amp; Rights</option>
+              <option>Conflict &amp; War</option>
+              <option>Crisis &amp; Disaster</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="evLocation">Location Name</label>
+            <input class="form-input" type="text" id="evLocation" name="location" placeholder="e.g. CERN, Geneva" />
+          </div>
+          <div class="form-group full" style="flex-direction:row;align-items:center;gap:8px;margin-bottom:0;">
+            <input type="checkbox" id="evLandmark" name="landmark" />
+            <label for="evLandmark" style="font-size:0.88rem;color:var(--ink-secondary);">Highlight as a major landmark turning point</label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" type="button" id="cancelAddEventBtn">Cancel</button>
+        <button class="btn btn-primary" type="submit">Add to Timeline</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Guided Tour Floating Bar -->
+  <aside class="tour-bar" id="tourBar" aria-label="Guided tour controls">
+    <div class="tour-top">
+      <div class="tour-info">
+        <div class="tour-step" id="tourStepLabel">Guided Tour</div>
+        <div class="tour-title" id="tourTitleLabel">Starting…</div>
+      </div>
+      <div class="tour-controls">
+        <button class="tour-btn" id="tourPrevBtn" type="button" title="Previous">⏮</button>
+        <button class="tour-btn primary" id="tourPlayPauseBtn" type="button" title="Play / Pause">⏸</button>
+        <button class="tour-btn" id="tourNextBtn" type="button" title="Next">⏭</button>
+        <button class="tour-btn" id="tourStopBtn" type="button" title="Exit tour">✕</button>
+      </div>
+    </div>
+    <div class="tour-progress"><div class="tour-progress-fill" id="tourProgressFill"></div></div>
+  </aside>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <!-- ES6+ Module Entry -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

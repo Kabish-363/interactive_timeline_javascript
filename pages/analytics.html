@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historical Insights — Chronica Atlas (1500–2026)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body data-page="analytics">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">
+          <img src="../assets/icons/favicon.svg" alt="" width="24" height="24" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Chronica</span>
+          <span class="brand-sub">Atlas · 1500–2026</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Timeline</a>
+        <a class="nav-link active" href="./analytics.html">Insights</a>
+        <a class="nav-link" href="./about.html">About &amp; Import</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="soundToggleBtn" type="button" aria-pressed="false" title="Toggle sounds">
+          <span class="sound-icon" aria-hidden="true">🔇</span>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="../index.html">← Timeline</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Visual Data Analysis</span>
+        <h1 class="page-title">Patterns Across Five Centuries</h1>
+        <p class="page-subtitle">
+          Interactive charts analyzing event density, thematic categories, regional concentration, and your personal exploration progress from 1500 through 2026.
+        </p>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom:64px;">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">Total Archive Records</div>
+          <div class="kpi-value" id="kpiTotal">—</div>
+          <div class="kpi-note">Including custom saved entries</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Major Landmarks</div>
+          <div class="kpi-value" id="kpiLandmarks">—</div>
+          <div class="kpi-note">Highlighted turning points</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Most Eventful Decade</div>
+          <div class="kpi-value" id="kpiBusiestDecade">—</div>
+          <div class="kpi-note" id="kpiBusiestNote">Calculating…</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Exploration Progress</div>
+          <div class="kpi-value" id="kpiProgress">0%</div>
+          <div class="kpi-note" id="kpiProgressNote">0 explored · 0 saved</div>
+        </article>
+      </div>
+
+      <div class="charts-grid">
+        <article class="chart-card wide">
+          <div class="chart-card-head">
+            <h2 class="chart-title">Event Density by Quarter-Century (1500–2026)</h2>
+            <span class="chart-sub">Color-coded by historical era</span>
+          </div>
+          <div class="chart-wrap tall">
+            <canvas id="chartTimelineDensity"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h2 class="chart-title">Events by Theme</h2>
+            <span class="chart-sub">6 core categories</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartCategories"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h2 class="chart-title">Geographic Focus</h2>
+            <span class="chart-sub">By world region</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartRegions"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card wide">
+          <div class="chart-card-head">
+            <h2 class="chart-title">Era Composition by Category</h2>
+            <span class="chart-sub">Stacked thematic shift across eras</span>
+          </div>
+          <div class="chart-wrap tall">
+            <canvas id="chartEraBreakdown"></canvas>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Chronica</strong> — Visualized with Chart.js &amp; Vanilla ES6+</div>
+      <div class="footer-links">
+        <a href="../index.html">Timeline</a>
+        <a href="./about.html">About &amp; Import</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Library Exception #2: Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Data Import — Chronica Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body data-page="about">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">
+          <img src="../assets/icons/favicon.svg" alt="" width="24" height="24" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Chronica</span>
+          <span class="brand-sub">Atlas · 1500–2026</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html">Timeline</a>
+        <a class="nav-link" href="./analytics.html">Insights</a>
+        <a class="nav-link active" href="./about.html">About &amp; Import</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="soundToggleBtn" type="button" aria-pressed="false" title="Toggle sounds">
+          <span class="sound-icon" aria-hidden="true">🔇</span>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="../index.html">← Timeline</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Methodology &amp; Archive Tools</span>
+        <h1 class="page-title">About Chronica</h1>
+        <p class="page-subtitle">
+          A hand-crafted frontend atlas built purely with semantic HTML5, modern CSS3, Vanilla ES6+ modules, and native Browser APIs.
+        </p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="about-grid">
+        <div>
+          <article class="panel-card">
+            <h2>Import Custom Timeline Data</h2>
+            <p>
+              Use the browser's native <strong>FileReader API</strong> to load your own <code>.txt</code> file (lines formatted as <code>1969 Moon landing description…</code>) or restore a previously exported Chronica <code>.json</code> backup. Everything stays privately in your browser's <code>localStorage</code>.
+            </p>
+            <div class="dropzone" id="importDropzone" role="button" tabindex="0">
+              <div style="font-size:1.75rem;margin-bottom:6px;">📂</div>
+              <strong>Click or drag a .txt / .json file here</strong>
+              <p style="font-size:0.82rem;color:var(--ink-muted);margin-top:4px;margin-bottom:0;">Supports Chronica JSON backups, custom event arrays, or plain text timelines</p>
+              <input type="file" id="importFileInput" accept=".txt,.json" hidden />
+            </div>
+            <p id="importStatus" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-dark);margin-bottom:14px;"></p>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button class="btn btn-primary btn-sm" id="exportDataBtn" type="button">↓ Export Backup (.json)</button>
+              <button class="btn btn-secondary btn-sm" id="resetDataBtn" type="button" style="color:#9f1239;">Reset Local Progress</button>
+            </div>
+          </article>
+
+          <article class="panel-card">
+            <h2>Source &amp; Architecture</h2>
+            <p>
+              All <strong>197 baseline entries</strong> were curated directly from the uploaded <code>Timeline.txt</code> dataset spanning 1500 to 2026 and enriched into <code>data/seed.json</code> with structured eras, categories, geographic coordinates, landmark flags, and tags.
+            </p>
+            <p>
+              <strong>Technology Stack:</strong> Zero JS/CSS frameworks. Hand-written HTML5 semantic layout, CSS3 custom properties, Flexbox/Grid, modular ES6+ (<code>app.js</code>, <code>storage.js</code>, <code>ui.js</code>), plus native <code>Canvas</code>, <code>Web Audio</code>, <code>IntersectionObserver</code>, <code>FileReader</code>, and <code>localStorage</code> APIs. Single-purpose exceptions: <strong>Leaflet</strong> (maps) and <strong>Chart.js</strong> (insights).
+            </p>
+          </article>
+        </div>
+
+        <aside>
+          <article class="panel-card">
+            <h2>Keyboard Shortcuts</h2>
+            <div class="shortcut-list">
+              <div class="shortcut-row"><span>Focus Search</span><span><kbd>/</kbd> or <kbd>Ctrl+K</kbd></span></div>
+              <div class="shortcut-row"><span>Open Random Dossier</span><kbd>R</kbd></div>
+              <div class="shortcut-row"><span>Previous / Next Event</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+              <div class="shortcut-row"><span>Close Drawer / Modal</span><kbd>Esc</kbd></div>
+            </div>
+          </article>
+
+          <article class="panel-card">
+            <h2>Historical Eras</h2>
+            <div class="shortcut-list">
+              <div class="shortcut-row"><span style="color:#B45309;font-weight:600;">Early Modern</span><span>1500–1799</span></div>
+              <div class="shortcut-row"><span style="color:#0F766E;font-weight:600;">19th Century</span><span>1800–1899</span></div>
+              <div class="shortcut-row"><span style="color:#9F1239;font-weight:600;">World 1900–1945</span><span>1900–1945</span></div>
+              <div class="shortcut-row"><span style="color:#1E40AF;font-weight:600;">World 1945–1999</span><span>1945–1999</span></div>
+              <div class="shortcut-row"><span style="color:#6D28D9;font-weight:600;">21st Century</span><span>2000–2026</span></div>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Chronica</strong> — Interactive Atlas of World History (1500–2026)</div>
+      <div class="footer-links">
+        <a href="../index.html">Timeline</a>
+        <a href="./analytics.html">Insights</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>
